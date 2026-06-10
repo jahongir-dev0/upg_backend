@@ -12,8 +12,6 @@ class OrderAdmin(admin.ModelAdmin):
     search_fields = ['user__username', 'server__name']
     raw_id_fields = ['user', 'server']
     readonly_fields = ['created_at']
-    date_hierarchy = 'created_at'
-    list_editable = ['status']
 
     fieldsets = (
         ('Asosiy', {
