@@ -2,23 +2,56 @@
 Steam social-auth pipeline.
 Steam profilidan avatar, username va steam_id ni saqlaydi.
 """
+import requests
+from django.conf import settings
 
 
 def save_steam_profile(backend, user, response, *args, **kwargs):
     """
     Steam OpenID callback'dan user ma'lumotlarini to'ldiradi.
-    Steam API response ichidagi player dict'dan foydalanadi.
+    
+    social-core ning yangi versiyasida response — SuccessResponse obyekti.
+    Player ma'lumotlarini Steam Web API orqali olamiz.
     """
     if backend.name != 'steam':
         return
 
-    # Steam API player ma'lumotlari
-    player = response.get('player', {})
+    # response dict yoki obyekt bo'lishi mumkin
+    if hasattr(response, 'identity_url'):
+        # SuccessResponse obyekti — steam_id ni URL dan ajratamiz
+        identity_url = str(response.identity_url)
+        # https://steamcommunity.com/openid/id/76561198045120564
+        steam_id = identity_url.split('/')[-1] if '/id/' in identity_url else None
+    elif isinstance(response, dict):
+        steam_id = response.get('steamid') or None
+        player = response.get('player', {})
+    else:
+        # Noma'lum format
+        steam_id = None
+        player = {}
+
+    # Agar steam_id topilgan bo'lsa — Steam Web API dan profil olamiz
+    player = {}
+    if steam_id:
+        api_key = getattr(settings, 'SOCIAL_AUTH_STEAM_API_KEY', '')
+        if api_key:
+            try:
+                url = (
+                    f"https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/"
+                    f"?key={api_key}&steamids={steam_id}"
+                )
+                resp = requests.get(url, timeout=5)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    players = data.get('response', {}).get('players', [])
+                    if players:
+                        player = players[0]
+            except Exception:
+                pass
 
     changed = False
 
-    # Steam64 ID
-    steam_id = response.get('steamid') or player.get('steamid')
+    # Steam64 ID saqlash
     if steam_id and not user.steam_id:
         user.steam_id = steam_id
         changed = True

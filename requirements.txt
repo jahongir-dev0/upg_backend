@@ -6,3 +6,4 @@ django-filter>=23.5
 Pillow>=10.0
 social-auth-app-django>=5.4
 python-decouple>=3.8
+requests>=2.31
