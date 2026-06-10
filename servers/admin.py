@@ -19,7 +19,6 @@ class ServerAdmin(admin.ModelAdmin):
         'name', 'ip_address', 'port', 'category', 'map_name',
         'current_players', 'max_players', 'status', 'is_premium', 'price_per_hour',
     ]
-    list_editable = ['status', 'current_players', 'map_name', 'is_premium', 'price_per_hour']
     list_filter = ['status', 'category', 'is_premium']
     search_fields = ['name', 'ip_address', 'map_name']
     ordering = ['-current_players']
@@ -30,7 +29,7 @@ class ServerAdmin(admin.ModelAdmin):
         ('Tarmoq', {
             'fields': ('ip_address', 'port'),
         }),
-        ('O\'yin', {
+        ("O'yin", {
             'fields': ('map_name', 'max_players', 'current_players', 'status'),
         }),
         ('Premium', {

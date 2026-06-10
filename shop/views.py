@@ -50,9 +50,11 @@ class ProductDetailView(generics.RetrieveAPIView):
 class ProductCategoryListView(generics.ListAPIView):
     """
     GET /api/shop/categories/
+    Pagination o'chirilgan.
     """
     serializer_class = ProductCategorySerializer
     permission_classes = [AllowAny]
+    pagination_class = None
 
     def get_queryset(self):
         return ProductCategory.objects.filter(is_active=True)

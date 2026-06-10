@@ -163,8 +163,6 @@ class OrderCancelView(APIView):
             )
 
         with transaction.atomic():
-            order.status = 'cancelled'
-            order.save(update_fields=['status'])
             # Balansni qaytaramiz (agar active bo'lsa qolgan vaqtga proporsional)
             if order.status == 'active' and order.expires_at:
                 now = timezone.now()
@@ -175,5 +173,8 @@ class OrderCancelView(APIView):
                     user = type(request.user).objects.select_for_update().get(pk=request.user.pk)
                     user.balance += refund
                     user.save(update_fields=['balance'])
+
+            order.status = 'cancelled'
+            order.save(update_fields=['status'])
 
         return Response({'detail': 'Buyurtma bekor qilindi.'})

@@ -23,9 +23,11 @@ class HelpFAQListView(generics.ListAPIView):
     """
     GET /api/site/faq/
     Yordam sahifasi uchun FAQ savollar ro'yxati.
+    Pagination o'chirilgan — barcha FAQ lar bir yo'la qaytadi.
     """
     serializer_class = HelpFAQSerializer
     permission_classes = [AllowAny]
+    pagination_class = None
 
     def get_queryset(self):
         return HelpFAQ.objects.filter(is_active=True)
