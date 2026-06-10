@@ -25,10 +25,12 @@ INSTALLED_APPS = [
     'django_filters',
     'social_django',
     # Local apps
+    'core',
     'users',
     'servers',
     'orders',
     'leaderboard',
+    'shop',
 ]
 
 MIDDLEWARE = [
@@ -153,7 +155,7 @@ CORS_ALLOWED_ORIGINS = config(
 CORS_ALLOW_CREDENTIALS = True
 
 # ─── Internationalization ────────────────────────────────────────────────────
-LANGUAGE_CODE = 'ru'
+LANGUAGE_CODE = 'uz'
 TIME_ZONE = 'Asia/Tashkent'
 USE_I18N = True
 USE_TZ = True
