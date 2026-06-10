@@ -40,10 +40,12 @@ class ServerCategoryListView(generics.ListAPIView):
     """
     GET /api/servers/categories/
     Har bir kategoriya bilan online server soni qaytaradi.
+    Pagination o'chirilgan — to'liq list qaytaradi.
     """
     queryset = ServerCategory.objects.all()
     serializer_class = ServerCategorySerializer
     permission_classes = [AllowAny]
+    pagination_class = None
 
 
 class ServerStatsView(APIView):
